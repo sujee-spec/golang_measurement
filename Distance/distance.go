@@ -11,14 +11,15 @@ type Unit struct {
 	baseConversionFactor float64
 }
 type TemperatureUnit struct {
-	Unit
-	baseAdditionFactor float64
+	name                 string
+	baseConversionFactor float64
+	baseAdditionFactor   float64
 }
 
 var (
-	Celsius    = TemperatureUnit{Unit: Unit{name: "celsius", baseConversionFactor: 1}, baseAdditionFactor: 0}
-	Kelvin     = TemperatureUnit{Unit: Unit{name: "kelvin", baseConversionFactor: 1}, baseAdditionFactor: -273.15}
-	Fahrenheit = TemperatureUnit{Unit: Unit{name: "fahrenheit", baseConversionFactor: math.Round(float64(5.0 / 9.0))}, baseAdditionFactor: math.Round(-32 * (math.Round(float64(5.0 / 9.0))))}
+	Celsius    = TemperatureUnit{name: "celsius", baseConversionFactor: 1, baseAdditionFactor: 0}
+	Kelvin     = TemperatureUnit{name: "kelvin", baseConversionFactor: 1, baseAdditionFactor: -273.15}
+	Fahrenheit = TemperatureUnit{name: "fahrenheit", baseConversionFactor: math.Round(float64(5.0 / 9.0)), baseAdditionFactor: math.Round(-32 * (math.Round(float64(5.0 / 9.0))))}
 )
 var (
 	meter      = Unit{name: "meter", baseConversionFactor: 1}
@@ -35,8 +36,8 @@ type measurement struct {
 }
 
 type Temperature struct {
-	measurement
-	baseAdditionFactor float64
+	value float64
+	Unit  TemperatureUnit
 }
 
 type Distance struct {
@@ -58,7 +59,7 @@ func NewTemperature(value float64, unit TemperatureUnit) (*Temperature, error) {
 	if celsiusValue < (-273.15) {
 		return nil, errors.New("temperarture cannot be creted with this value")
 	}
-	return &Temperature{measurement{value: value, unit: unit.Unit}, unit.baseAdditionFactor}, nil
+	return &Temperature{value: value, Unit: unit}, nil
 
 }
 
@@ -102,7 +103,7 @@ func (d *measurement) InBase() *measurement { //Converting measurement to base u
 }
 
 func (t *Temperature) inBase() *Temperature {
-	return &Temperature{measurement: measurement{value: (t.measurement.value * t.measurement.unit.baseConversionFactor) + t.baseAdditionFactor}}
+	return &Temperature{value: (t.value * t.Unit.baseConversionFactor) + t.Unit.baseAdditionFactor}
 }
 
 func (t1 *Temperature) Add(t2 *Temperature) error {
