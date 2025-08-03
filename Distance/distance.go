@@ -98,19 +98,16 @@ func (t1 *Temperature) Add(t2 *Temperature) error {
 	return errors.New("Add can't performed on temperature")
 }
 
-func (d1 *measurement) Add(d2 *measurement) *measurement {
-
+func (d1 *Distance) Add(d2 *Distance) *Distance {
 	baseResult := d1.value*d1.unit.baseConversionFactor + d2.value*d2.unit.baseConversionFactor
 
 	resultInSelfUnit := baseResult / d1.unit.baseConversionFactor
-
-	return &measurement{value: resultInSelfUnit, unit: d1.unit} //converting measurement back to the left operand's unit
-}
-
-func (d1 *Distance) Add(d2 *Distance) *Distance {
-	return &Distance{*(d1.measurement.Add(&d2.measurement))}
+	return &Distance{measurement: measurement{value: resultInSelfUnit, unit: d1.unit}}
 }
 
 func (w1 *Weight) Add(w2 *Weight) *Weight {
-	return &Weight{*(w1.measurement.Add(&w2.measurement))}
+	baseResult := w1.value*w1.unit.baseConversionFactor + w2.value*w2.unit.baseConversionFactor
+
+	resultInSelfUnit := baseResult / w1.unit.baseConversionFactor
+	return &Weight{measurement: measurement{value: resultInSelfUnit, unit: w1.unit}}
 }
