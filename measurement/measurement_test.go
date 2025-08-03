@@ -287,3 +287,17 @@ func TestCannotCreateTempBelowNegativeLimitOfCelsius(t *testing.T) {
 		t.Errorf("Must not create temperature below -273.15 celsius")
 	}
 }
+
+func Test10KilometerToMeter(t *testing.T) {
+	oneKilometer, _ := NewDistance(10, Kilometer)
+	if oneKilometer.unit.inMeter(oneKilometer.value) != 10000 {
+		t.Errorf("one kilometer should be equal to 10000 meter")
+	}
+}
+
+func TestCentimeterToMeter(t *testing.T) {
+	thousandCentimeter, _ := NewDistance(1000, Centimeter)
+	if thousandCentimeter.unit.inMeter(thousandCentimeter.value) != 10 {
+		t.Errorf("thousand centimeter should be equal to 10 meter")
+	}
+}

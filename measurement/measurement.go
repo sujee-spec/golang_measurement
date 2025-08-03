@@ -99,8 +99,12 @@ func (t1 *Temperature) Add(t2 *Temperature) error {
 	return errors.New("Add can't performed on temperature")
 }
 
+func (d *DistanceUnit) inMeter(value float64) float64 {
+	return value * d.baseConversionFactor
+}
+
 func (d1 *Distance) Add(d2 *Distance) *Distance {
-	baseResult := d1.value*d1.unit.baseConversionFactor + d2.value*d2.unit.baseConversionFactor
+	baseResult := d1.unit.inMeter(d1.value) + d2.unit.inMeter(d2.value)
 
 	resultInSelfUnit := baseResult / d1.unit.baseConversionFactor
 	return &Distance{value: resultInSelfUnit, unit: d1.unit}
