@@ -193,7 +193,7 @@ func TestAddWeight(t *testing.T) {
 	w1, _ := NewWeight(1000, kilogram)
 	w2, _ := NewWeight(1, gram)
 	w3 := w1.Add(w2)
-	expectedWeight := Weight{measurement{value: 1000.001, unit: kilogram}}
+	expectedWeight := Weight{value: 1000.001, unit: kilogram}
 	if w3.equals(&expectedWeight) != true {
 		t.Errorf("Wanted  %v %v but got %v %v", expectedWeight.value, expectedWeight.unit.name, (*w3).value, (*w3).unit.name)
 
@@ -205,7 +205,7 @@ func TestAddWeight1(t *testing.T) {
 	w1, _ := NewWeight(10, kilogram)
 	w2, _ := NewWeight(1000000, milligram)
 	w3 := w1.Add(w2)
-	expectedWeight := Weight{measurement{value: 11, unit: kilogram}}
+	expectedWeight := Weight{value: 11, unit: kilogram}
 	if w3.equals(&expectedWeight) != true {
 		t.Errorf("Wanted  %v %v but got  %v %v", expectedWeight.value, expectedWeight.unit.name, (*w3).value, (*w3).unit.name)
 
@@ -217,7 +217,7 @@ func TestAddWeight2(t *testing.T) {
 	w1, _ := NewWeight(1000, gram)
 	w2, _ := NewWeight(1000000, milligram)
 	w3 := w1.Add(w2)
-	expectedWeight := Weight{measurement{value: 2000, unit: gram}}
+	expectedWeight := Weight{value: 2000, unit: gram}
 	if w3.equals(&expectedWeight) != true {
 		t.Errorf("Wanted  %v %v but got %v %v", expectedWeight.value, expectedWeight.unit.name, (*w3).value, (*w3).unit.name)
 

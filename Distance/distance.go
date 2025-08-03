@@ -50,7 +50,8 @@ type Distance struct {
 }
 
 type Weight struct {
-	measurement
+	value float64
+	unit  Unit
 }
 
 func (u *TemperatureUnit) toCelsius(value float64) float64 {
@@ -80,7 +81,7 @@ func NewWeight(value float64, unit Unit) (*Weight, error) { //creating new Weigh
 		return nil, errors.New("distance cannot be negative")
 	}
 	if unit == gram || unit == kilogram || unit == milligram {
-		return &Weight{measurement{value: value, unit: unit}}, nil
+		return &Weight{value: value, unit: unit}, nil
 	}
 	return nil, errors.New("invalid unit")
 }
@@ -115,5 +116,5 @@ func (w1 *Weight) Add(w2 *Weight) *Weight {
 	baseResult := w1.value*w1.unit.baseConversionFactor + w2.value*w2.unit.baseConversionFactor
 
 	resultInSelfUnit := baseResult / w1.unit.baseConversionFactor
-	return &Weight{measurement: measurement{value: resultInSelfUnit, unit: w1.unit}}
+	return &Weight{value: resultInSelfUnit, unit: w1.unit}
 }
