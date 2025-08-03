@@ -20,6 +20,11 @@ type DistanceUnit struct {
 	baseConversionFactor float64
 }
 
+type WeightUnit struct {
+	name                 string
+	baseConversionFactor float64
+}
+
 var (
 	Celsius    = TemperatureUnit{name: "celsius", baseConversionFactor: 1, baseAdditionFactor: 0}
 	Kelvin     = TemperatureUnit{name: "kelvin", baseConversionFactor: 1, baseAdditionFactor: -273.15}
@@ -29,9 +34,9 @@ var (
 	Meter      = DistanceUnit{name: "meter", baseConversionFactor: 1}
 	Kilometer  = DistanceUnit{name: "kilometer", baseConversionFactor: 1000}
 	Centimeter = DistanceUnit{name: "centimeter", baseConversionFactor: 0.01}
-	gram       = Unit{name: "gram", baseConversionFactor: 1}
-	kilogram   = Unit{name: "kilogram", baseConversionFactor: 1000}
-	milligram  = Unit{name: "milligram", baseConversionFactor: 0.001}
+	gram       = WeightUnit{name: "gram", baseConversionFactor: 1}
+	kilogram   = WeightUnit{name: "kilogram", baseConversionFactor: 1000}
+	milligram  = WeightUnit{name: "milligram", baseConversionFactor: 0.001}
 )
 
 type Temperature struct {
@@ -46,7 +51,7 @@ type Distance struct {
 
 type Weight struct {
 	value float64
-	unit  Unit
+	unit  WeightUnit
 }
 
 func (u *TemperatureUnit) toCelsius(value float64) float64 {
@@ -71,7 +76,7 @@ func NewDistance(value float64, unit DistanceUnit) (*Distance, error) { //creati
 	return nil, errors.New("invalid unit")
 }
 
-func NewWeight(value float64, unit Unit) (*Weight, error) { //creating new Weight struct
+func NewWeight(value float64, unit WeightUnit) (*Weight, error) { //creating new Weight struct
 	if value < 0 {
 		return nil, errors.New("distance cannot be negative")
 	}
