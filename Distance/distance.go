@@ -25,14 +25,12 @@ var (
 	Celsius    = TemperatureUnit{name: "celsius", baseConversionFactor: 1, baseAdditionFactor: 0}
 	Kelvin     = TemperatureUnit{name: "kelvin", baseConversionFactor: 1, baseAdditionFactor: -273.15}
 	Fahrenheit = TemperatureUnit{name: "fahrenheit", baseConversionFactor: math.Round(float64(5.0 / 9.0)), baseAdditionFactor: math.Round(-32 * (math.Round(float64(5.0 / 9.0))))}
-)
-var (
 	Meter      = DistanceUnit{name: "meter", baseConversionFactor: 1}
 	Kilometer  = DistanceUnit{name: "kilometer", baseConversionFactor: 1000}
 	Centimeter = DistanceUnit{name: "centimeter", baseConversionFactor: 0.01}
-	gram       = WeightUnit{name: "gram", baseConversionFactor: 1}
-	kilogram   = WeightUnit{name: "kilogram", baseConversionFactor: 1000}
-	milligram  = WeightUnit{name: "milligram", baseConversionFactor: 0.001}
+	Gram       = WeightUnit{name: "gram", baseConversionFactor: 1}
+	Kilogram   = WeightUnit{name: "kilogram", baseConversionFactor: 1000}
+	Milligram  = WeightUnit{name: "milligram", baseConversionFactor: 0.001}
 )
 
 type Temperature struct {
@@ -76,7 +74,7 @@ func NewWeight(value float64, unit WeightUnit) (*Weight, error) { //creating new
 	if value < 0 {
 		return nil, errors.New("distance cannot be negative")
 	}
-	if unit == gram || unit == kilogram || unit == milligram {
+	if unit == Gram || unit == Kilogram || unit == Milligram {
 		return &Weight{value: value, unit: unit}, nil
 	}
 	return nil, errors.New("invalid unit")
