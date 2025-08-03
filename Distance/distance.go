@@ -90,12 +90,7 @@ func (w1 *Weight) equals(w2 *Weight) bool { //Checking equality between the wegi
 	return w1.measurement.equals(&w2.measurement)
 }
 func (d1 *measurement) equals(d2 *measurement) bool { //Checking equality between the measurement
-	return d1.InBase().value == d2.InBase().value
-}
-
-func (d *measurement) InBase() *measurement { //Converting measurement to base unit
-	return &measurement{value: (d.value * d.unit.baseConversionFactor),
-		unit: d.unit}
+	return (d1.value * d1.unit.baseConversionFactor) == (d2.value * d2.unit.baseConversionFactor)
 }
 
 func (t *Temperature) inBase() *Temperature {
@@ -108,7 +103,7 @@ func (t1 *Temperature) Add(t2 *Temperature) error {
 
 func (d1 *measurement) Add(d2 *measurement) *measurement {
 
-	baseResult := d1.InBase().value + d2.InBase().value
+	baseResult := d1.value*d1.unit.baseConversionFactor + d2.value*d2.unit.baseConversionFactor
 
 	resultInSelfUnit := baseResult / d1.unit.baseConversionFactor
 
