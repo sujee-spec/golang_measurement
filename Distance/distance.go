@@ -9,7 +9,6 @@ import (
 type Unit struct {
 	name                 string
 	baseConversionFactor float64
-	baseAdditionFactor   float64
 }
 type TemperatureUnit struct {
 	Unit
@@ -22,15 +21,15 @@ var (
 	Fahrenheit = TemperatureUnit{Unit: fahrenheit, baseAdditionFactor: math.Round(-32 * (math.Round(float64(5.0 / 9.0))))}
 )
 var (
-	meter      = Unit{name: "meter", baseConversionFactor: 1, baseAdditionFactor: 0}
-	kilometer  = Unit{name: "kilometer", baseConversionFactor: 1000, baseAdditionFactor: 0}
-	centimeter = Unit{name: "centimeter", baseConversionFactor: 0.01, baseAdditionFactor: 0}
-	gram       = Unit{name: "gram", baseConversionFactor: 1, baseAdditionFactor: 0}
-	kilogram   = Unit{name: "kilogram", baseConversionFactor: 1000, baseAdditionFactor: 0}
-	milligram  = Unit{name: "milligram", baseConversionFactor: 0.001, baseAdditionFactor: 0}
-	celsius    = Unit{name: "celsius", baseConversionFactor: 1, baseAdditionFactor: 0}
-	fahrenheit = Unit{name: "fahrenheit", baseConversionFactor: math.Round(float64(5.0 / 9.0)), baseAdditionFactor: math.Round(-32 * (math.Round(float64(5.0 / 9.0))))}
-	kelvin     = Unit{name: "kelvin", baseConversionFactor: 1, baseAdditionFactor: -273.15}
+	meter      = Unit{name: "meter", baseConversionFactor: 1}
+	kilometer  = Unit{name: "kilometer", baseConversionFactor: 1000}
+	centimeter = Unit{name: "centimeter", baseConversionFactor: 0.01}
+	gram       = Unit{name: "gram", baseConversionFactor: 1}
+	kilogram   = Unit{name: "kilogram", baseConversionFactor: 1000}
+	milligram  = Unit{name: "milligram", baseConversionFactor: 0.001}
+	celsius    = Unit{name: "celsius", baseConversionFactor: 1}
+	fahrenheit = Unit{name: "fahrenheit", baseConversionFactor: math.Round(float64(5.0 / 9.0))}
+	kelvin     = Unit{name: "kelvin", baseConversionFactor: 1}
 )
 
 type measurement struct {
@@ -60,7 +59,7 @@ func (u *TemperatureUnit) toCelsius(value float64) float64 {
 func NewTemperature(value float64, unit TemperatureUnit) (*Temperature, error) {
 	celsiusValue := unit.toCelsius(value)
 	if celsiusValue < (-273.15) {
-		return nil, errors.New("Temperarture cannot be creted with this value")
+		return nil, errors.New("temperarture cannot be creted with this value")
 	}
 	return &Temperature{measurement{value: value, unit: unit.Unit}, unit.baseAdditionFactor}, nil
 
@@ -101,7 +100,7 @@ func (d1 *measurement) equals(d2 *measurement) bool { //Checking equality betwee
 }
 
 func (d *measurement) InBase() *measurement { //Converting measurement to base unit
-	return &measurement{value: ((d.value * d.unit.baseConversionFactor) + d.unit.baseAdditionFactor),
+	return &measurement{value: (d.value * d.unit.baseConversionFactor),
 		unit: d.unit}
 }
 
