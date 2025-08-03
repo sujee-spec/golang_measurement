@@ -120,9 +120,14 @@ func (d1 *Distance) Add(m Adder) (Adder, error) {
 
 }
 
-func (w1 *Weight) Add(w2 *Weight) *Weight {
-	baseResult := w1.value*w1.unit.baseConversionFactor + w2.value*w2.unit.baseConversionFactor
-
-	resultInSelfUnit := baseResult / w1.unit.baseConversionFactor
-	return &Weight{value: resultInSelfUnit, unit: w1.unit}
+func (w1 *Weight) Add(m Adder) (Adder, error) {
+	w2, ok := m.(*Weight)
+	d1 := w1.value * w1.unit.baseConversionFactor
+	if ok {
+		d2 := w2.value * w2.unit.baseConversionFactor
+		baseResult := d1 + d2
+		resultInSelfUnit := baseResult / w1.unit.baseConversionFactor
+		return &Weight{value: resultInSelfUnit, unit: w1.unit}, nil
+	}
+	return nil, errors.New("want adder of type *Weight")
 }

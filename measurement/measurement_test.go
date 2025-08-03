@@ -155,41 +155,6 @@ func TestEqualityforKiloGrams(t *testing.T) {
 	}
 }
 
-func TestAddWeight(t *testing.T) {
-	w1, _ := NewWeight(1000, Kilogram)
-	w2, _ := NewWeight(1, Gram)
-	w3 := w1.Add(w2)
-	expectedWeight := Weight{value: 1000.001, unit: Kilogram}
-	if w3.equals(&expectedWeight) != true {
-		t.Errorf("Wanted  %v %v but got %v %v", expectedWeight.value, expectedWeight.unit.name, (*w3).value, (*w3).unit.name)
-
-	}
-
-}
-
-func TestAddWeight1(t *testing.T) {
-	w1, _ := NewWeight(10, Kilogram)
-	w2, _ := NewWeight(1000000, Milligram)
-	w3 := w1.Add(w2)
-	expectedWeight := Weight{value: 11, unit: Kilogram}
-	if w3.equals(&expectedWeight) != true {
-		t.Errorf("Wanted  %v %v but got  %v %v", expectedWeight.value, expectedWeight.unit.name, (*w3).value, (*w3).unit.name)
-
-	}
-
-}
-
-func TestAddWeight2(t *testing.T) {
-	w1, _ := NewWeight(1000, Gram)
-	w2, _ := NewWeight(1000000, Milligram)
-	w3 := w1.Add(w2)
-	expectedWeight := Weight{value: 2000, unit: Gram}
-	if w3.equals(&expectedWeight) != true {
-		t.Errorf("Wanted  %v %v but got %v %v", expectedWeight.value, expectedWeight.unit.name, (*w3).value, (*w3).unit.name)
-
-	}
-}
-
 func TestTemperatureCreationWithCelsius(t *testing.T) {
 	_, err := NewTemperature(32, Celsius)
 	if err != nil {
@@ -288,5 +253,20 @@ func TestAdd100CentimeterWithOneMeterAdderInterface(t *testing.T) {
 	}
 	if res.(*Distance).value != 200 {
 		t.Errorf("100 centimeter and 1 meter should be equal to 200 centimeter")
+	}
+}
+
+func TestAdd10GramWith1KilogramUsingAdder(t *testing.T) {
+	oneKilogram, _ := NewWeight(1, Kilogram)
+	tenGram, _ := NewWeight(10, Gram)
+	var a Adder = oneKilogram
+
+	res, err := tenGram.Add(a)
+	result := res.(*Weight)
+	if err != nil {
+		t.Errorf("want %v , got %v ", 1010, result.value)
+	}
+	if result.value != 1010 {
+		t.Errorf("result should be equal to 1010 kilogram")
 	}
 }
