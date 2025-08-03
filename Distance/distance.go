@@ -15,15 +15,20 @@ type TemperatureUnit struct {
 	baseAdditionFactor   float64
 }
 
+type DistanceUnit struct {
+	name                 string
+	baseConversionFactor float64
+}
+
 var (
 	Celsius    = TemperatureUnit{name: "celsius", baseConversionFactor: 1, baseAdditionFactor: 0}
 	Kelvin     = TemperatureUnit{name: "kelvin", baseConversionFactor: 1, baseAdditionFactor: -273.15}
 	Fahrenheit = TemperatureUnit{name: "fahrenheit", baseConversionFactor: math.Round(float64(5.0 / 9.0)), baseAdditionFactor: math.Round(-32 * (math.Round(float64(5.0 / 9.0))))}
 )
 var (
-	meter      = Unit{name: "meter", baseConversionFactor: 1}
-	kilometer  = Unit{name: "kilometer", baseConversionFactor: 1000}
-	centimeter = Unit{name: "centimeter", baseConversionFactor: 0.01}
+	Meter      = DistanceUnit{name: "meter", baseConversionFactor: 1}
+	Kilometer  = DistanceUnit{name: "kilometer", baseConversionFactor: 1000}
+	Centimeter = DistanceUnit{name: "centimeter", baseConversionFactor: 0.01}
 	gram       = Unit{name: "gram", baseConversionFactor: 1}
 	kilogram   = Unit{name: "kilogram", baseConversionFactor: 1000}
 	milligram  = Unit{name: "milligram", baseConversionFactor: 0.001}
@@ -40,7 +45,8 @@ type Temperature struct {
 }
 
 type Distance struct {
-	measurement
+	value float64
+	unit  DistanceUnit
 }
 
 type Weight struct {
@@ -59,12 +65,12 @@ func NewTemperature(value float64, unit TemperatureUnit) (*Temperature, error) {
 
 }
 
-func NewDistance(value float64, unit Unit) (*Distance, error) { //creating new Distance struct
+func NewDistance(value float64, unit DistanceUnit) (*Distance, error) { //creating new Distance struct
 	if value < 0 {
 		return nil, errors.New("distance cannot be negative")
 	}
-	if unit == meter || unit == kilometer || unit == centimeter {
-		return &Distance{measurement{value: value, unit: unit}}, nil
+	if unit == Meter || unit == Kilometer || unit == Centimeter {
+		return &Distance{value: value, unit: unit}, nil
 	}
 	return nil, errors.New("invalid unit")
 }
@@ -102,7 +108,7 @@ func (d1 *Distance) Add(d2 *Distance) *Distance {
 	baseResult := d1.value*d1.unit.baseConversionFactor + d2.value*d2.unit.baseConversionFactor
 
 	resultInSelfUnit := baseResult / d1.unit.baseConversionFactor
-	return &Distance{measurement: measurement{value: resultInSelfUnit, unit: d1.unit}}
+	return &Distance{value: resultInSelfUnit, unit: d1.unit}
 }
 
 func (w1 *Weight) Add(w2 *Weight) *Weight {
