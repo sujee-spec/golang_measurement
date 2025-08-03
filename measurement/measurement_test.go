@@ -103,40 +103,6 @@ func TestEqualitForKilometerAndCentimeter(t *testing.T) {
 	}
 }
 
-func TestAddDistance(t *testing.T) {
-	d1, _ := NewDistance(1000, Meter)
-	d2, _ := NewDistance(1000, Meter)
-	d3 := d1.Add(d2)
-	expectedDistance := Distance{value: 2000, unit: Meter}
-	if d3.equals(&expectedDistance) != true {
-		t.Errorf("Wanted  %v %v but got %v %v", expectedDistance.value, expectedDistance.unit.name, (*d3).value, (*d3).unit.name)
-
-	}
-
-}
-
-func TestAddDistance1(t *testing.T) {
-	d1, _ := NewDistance(100, Meter)
-	d2, _ := NewDistance(1, Kilometer)
-	d3 := d1.Add(d2)
-	expectedDistance := Distance{value: 1100, unit: Meter}
-	if d3.equals(&expectedDistance) != true {
-		t.Errorf("Wanted  %v %v but got  %v %v", expectedDistance.value, expectedDistance.unit.name, (*d3).value, (*d3).unit.name)
-	}
-
-}
-
-func TestAddDistance2(t *testing.T) {
-	d1, _ := NewDistance(100, Kilometer)
-	d2, _ := NewDistance(1, Meter)
-	d3 := d1.Add(d2)
-	expectedDistance := Distance{value: 100.001, unit: Kilometer}
-	if d3.equals(&expectedDistance) != true {
-		t.Errorf("Wanted  %v %v but got  %v %v", expectedDistance.value, expectedDistance.unit.name, (*d3).value, (*d3).unit.name)
-	}
-
-}
-
 func TestNewDistance(t *testing.T) {
 	_, err := NewDistance(12, Meter)
 
@@ -299,5 +265,28 @@ func TestCentimeterToMeter(t *testing.T) {
 	thousandCentimeter, _ := NewDistance(1000, Centimeter)
 	if thousandCentimeter.unit.inMeter(thousandCentimeter.value) != 10 {
 		t.Errorf("thousand centimeter should be equal to 10 meter")
+	}
+}
+
+func TestAdderInterface(t *testing.T) {
+	twoKilometer, _ := NewDistance(2, Kilometer)
+	var a Adder = twoKilometer
+	_, err := twoKilometer.Add(a)
+	if err != nil {
+		t.Errorf("Distance type should implement adder interface on distance")
+	}
+}
+
+func TestAdd100CentimeterWithOneMeterAdderInterface(t *testing.T) {
+	hundredCentimeter, _ := NewDistance(100, Centimeter)
+	oneMeter, _ := NewDistance(1, Meter)
+	var a Adder = oneMeter
+
+	res, err := hundredCentimeter.Add(a)
+	if err != nil {
+		t.Errorf("Distance type should implement adder interface on distance for one meter with 100 centimeter")
+	}
+	if res.(*Distance).value != 200 {
+		t.Errorf("100 centimeter and 1 meter should be equal to 200 centimeter")
 	}
 }

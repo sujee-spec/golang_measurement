@@ -5,6 +5,10 @@ import (
 	"math"
 )
 
+type Adder interface {
+	Add(a Adder) (Adder, error)
+}
+
 type TemperatureUnit struct {
 	name                 string
 	baseConversionFactor float64
@@ -103,11 +107,17 @@ func (d *DistanceUnit) inMeter(value float64) float64 {
 	return value * d.baseConversionFactor
 }
 
-func (d1 *Distance) Add(d2 *Distance) *Distance {
-	baseResult := d1.unit.inMeter(d1.value) + d2.unit.inMeter(d2.value)
+func (d1 *Distance) Add(m Adder) (Adder, error) {
+	m1 := d1.unit.inMeter(d1.value)
+	d2, ok := m.(*Distance)
+	if ok {
+		m2 := d2.unit.inMeter(d2.value)
+		baseResult := m1 + m2
+		resultInSelfUnit := baseResult / d1.unit.baseConversionFactor
+		return &Distance{value: resultInSelfUnit, unit: d1.unit}, nil
+	}
+	return nil, errors.New("want adder of type *Distance")
 
-	resultInSelfUnit := baseResult / d1.unit.baseConversionFactor
-	return &Distance{value: resultInSelfUnit, unit: d1.unit}
 }
 
 func (w1 *Weight) Add(w2 *Weight) *Weight {
