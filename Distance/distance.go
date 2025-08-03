@@ -84,13 +84,10 @@ func (t1 *Temperature) equals(t2 *Temperature) bool {
 }
 
 func (d1 *Distance) equals(d2 *Distance) bool { //Checking equality between the distances
-	return d1.measurement.equals(&d2.measurement)
+	return (d1.value * d1.unit.baseConversionFactor) == (d2.value * d2.unit.baseConversionFactor)
 }
 func (w1 *Weight) equals(w2 *Weight) bool { //Checking equality between the wegihts
-	return w1.measurement.equals(&w2.measurement)
-}
-func (d1 *measurement) equals(d2 *measurement) bool { //Checking equality between the measurement
-	return (d1.value * d1.unit.baseConversionFactor) == (d2.value * d2.unit.baseConversionFactor)
+	return (w1.value * w1.unit.baseConversionFactor) == (w2.value * w2.unit.baseConversionFactor)
 }
 
 func (t *Temperature) inBase() *Temperature {
